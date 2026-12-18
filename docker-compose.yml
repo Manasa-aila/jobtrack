@@ -1,0 +1,64 @@
+x-backend: &backend
+  build: ./backend
+  env_file: ./backend/.env.example
+  environment: &backend-env
+    DATABASE_URL: postgresql+psycopg://jobtrack:jobtrack@db:5432/jobtrack
+    REDIS_URL: redis://redis:6379/0
+    SMTP_HOST: mailhog
+    SMTP_PORT: "1025"
+  volumes:
+    - ./backend:/app
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: jobtrack
+      POSTGRES_PASSWORD: jobtrack
+      POSTGRES_DB: jobtrack
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobtrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  # Local inbox: SMTP on 1025, web UI at http://localhost:8025
+  mailhog:
+    image: mailhog/mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  api:
+    <<: *backend
+    ports:
+      - "8000:8000"
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+  worker:
+    <<: *backend
+    command: celery -A app.worker.celery_app worker --loglevel=info
+
+  # The scheduler: enqueues send_due_reminders every 15 minutes. Run exactly one.
+  beat:
+    <<: *backend
+    command: celery -A app.worker.celery_app beat --loglevel=info
+
+volumes:
+  pgdata:

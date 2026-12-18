@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.egg-info/
+.pytest_cache/
+node_modules/
+dist/
+coverage.xml
+.coverage
+.ruff_cache/
+
+# local secrets / data (keep the committed template)
+.env.*
+!.env.example
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+
+# tooling / OS
+*.tsbuildinfo
+.mypy_cache/
+.DS_Store
+Thumbs.db
