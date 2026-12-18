@@ -3,7 +3,7 @@
 A job-application tracker: a drag-and-drop Kanban board, a searchable table, a stats dashboard,
 email reminders, and a resume-vs-job-description keyword matcher.
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/Manasa-aila/jobtrack/actions/workflows/ci.yml/badge.svg)](https://github.com/Manasa-aila/jobtrack/actions/workflows/ci.yml)
 ![Coverage](https://img.shields.io/badge/backend%20coverage-97%25-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![TypeScript](https://img.shields.io/badge/typescript-strict-blue)
